@@ -25,7 +25,7 @@ async function render(path,payload,date='2026-10-14T19:16:00Z'){
  const e=Object.fromEntries(['wave','the-read','season-stage','s-season','s-season-sub','s-prime','s-front','s-normal','read-stamp','wave-stamp'].map(id=>[id,{textContent:'Loading',innerHTML:''}]));
  if(path==='/false-morels.html'){delete e.wave;delete e['the-read'];}
  const document={readyState:'complete',getElementById(id){return e[id]||null;},createElement(){return {};},body:{appendChild(){}}};
- class FixedDate extends Date{constructor(...a){super(...(a.length?a:[date]));}}
+ class FixedDate extends Date{constructor(...a){super(...(a.length?a:[date]));}static now(){return Date.parse(date);}}
  vm.runInNewContext(script,{document,window:{location:{pathname:path}},Date:FixedDate,Intl,fetch:async()=>({ok:payload!==null,json:async()=>payload})});
  await new Promise(resolve=>setImmediate(resolve));return e;
 }
@@ -40,9 +40,20 @@ test('offseason feed outage still shows five badges, no invented data',async()=>
  assert.equal((e.wave.innerHTML.match(/class="badge offseason"/g)||[]).length,5);assert.match(e['read-stamp'].textContent,/no current station feed/);
 });
 test('spring missing stage shows No data',async()=>{
- const e=await render('/where-morels-grow.html',partial,'2027-05-10T19:16:00Z');
+ const e=await render('/where-morels-grow.html',{...partial,generatedAt:'2027-05-10T19:16:00Z'},'2027-05-10T19:16:00Z');
  assert.equal((e.wave.innerHTML.match(/No data/g)||[]).length,4);
 });
 test('data assembly is labelled ET',async()=>{
  const e=await render('/',partial);assert.match(e['read-stamp'].textContent,/assembled Oct 14, 3:16 PM ET/);
+});
+
+
+test('morel packet freshness must be verified before rendering regional metrics', async () => {
+ const {readFileSync}=await import('node:fs'),{runInNewContext}=await import('node:vm');
+ const js=readFileSync('public/morel.js','utf8');
+ const check=runInNewContext('('+js.match(/function currentPacket\(data, now\) \{[\s\S]*?\n  \}/)[0]+')');
+ const now=Date.parse('2026-11-28T15:00:00Z'),packet={generatedAt:'2026-11-28T14:00:00Z',regions:[]};
+ assert.equal(check(packet,now),true);
+ for(const bad of [{...packet,generatedAt:'2020-05-10T12:00:00Z'},{...packet,generatedAt:'2026-11-28T15:02:00Z'},{...packet,generatedAt:null},{...packet,regions:null}])assert.equal(check(bad,now),false);
+ assert.match(js,/if \(!currentPacket\(data, Date\.now\(\)\)\) data = null/);
 });
