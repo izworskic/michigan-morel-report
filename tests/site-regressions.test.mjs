@@ -46,3 +46,14 @@ test('spring missing stage shows No data',async()=>{
 test('data assembly is labelled ET',async()=>{
  const e=await render('/',partial);assert.match(e['read-stamp'].textContent,/assembled Oct 14, 3:16 PM ET/);
 });
+
+
+test('morel packet freshness must be verified before rendering regional metrics', async () => {
+ const {readFileSync}=await import('node:fs'),{runInNewContext}=await import('node:vm');
+ const js=readFileSync('public/morel.js','utf8');
+ const check=runInNewContext('('+js.match(/function currentPacket\(data, now\) \{[\s\S]*?\n  \}/)[0]+')');
+ const now=Date.parse('2026-11-28T15:00:00Z'),packet={generatedAt:'2026-11-28T14:00:00Z',regions:[]};
+ assert.equal(check(packet,now),true);
+ for(const bad of [{...packet,generatedAt:'2020-05-10T12:00:00Z'},{...packet,generatedAt:'2026-11-28T15:02:00Z'},{...packet,generatedAt:null},{...packet,regions:null}])assert.equal(check(bad,now),false);
+ assert.match(js,/if \(!currentPacket\(data, Date\.now\(\)\)\) data = null/);
+});
