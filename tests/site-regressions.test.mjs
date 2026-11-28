@@ -40,7 +40,7 @@ test('offseason feed outage still shows five badges, no invented data',async()=>
  assert.equal((e.wave.innerHTML.match(/class="badge offseason"/g)||[]).length,5);assert.match(e['read-stamp'].textContent,/no current station feed/);
 });
 test('spring missing stage shows No data',async()=>{
- const e=await render('/where-morels-grow.html',partial,'2027-05-10T19:16:00Z');
+ const e=await render('/where-morels-grow.html',{...partial,generatedAt:'2027-05-10T19:16:00Z'},'2027-05-10T19:16:00Z');
  assert.equal((e.wave.innerHTML.match(/No data/g)||[]).length,4);
 });
 test('data assembly is labelled ET',async()=>{
