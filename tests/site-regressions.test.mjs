@@ -25,7 +25,7 @@ async function render(path,payload,date='2026-10-14T19:16:00Z'){
  const e=Object.fromEntries(['wave','the-read','season-stage','s-season','s-season-sub','s-prime','s-front','s-normal','read-stamp','wave-stamp'].map(id=>[id,{textContent:'Loading',innerHTML:''}]));
  if(path==='/false-morels.html'){delete e.wave;delete e['the-read'];}
  const document={readyState:'complete',getElementById(id){return e[id]||null;},createElement(){return {};},body:{appendChild(){}}};
- class FixedDate extends Date{constructor(...a){super(...(a.length?a:[date]));}}
+ class FixedDate extends Date{constructor(...a){super(...(a.length?a:[date]));}static now(){return Date.parse(date);}}
  vm.runInNewContext(script,{document,window:{location:{pathname:path}},Date:FixedDate,Intl,fetch:async()=>({ok:payload!==null,json:async()=>payload})});
  await new Promise(resolve=>setImmediate(resolve));return e;
 }
