@@ -47,7 +47,7 @@
      track, for the same reason: a number against its own history says more than
      a number alone. */
   function bar(region) {
-    if (!region.normal || region.gddBase50 === null) {
+    if (!region.normal || !Number.isFinite(region.gddBase50) || !Number.isFinite(region.normal.mean) || region.normal.mean <= 0) {
       return '<div class="bar-wrap"><div class="bar-lab">No normal available</div></div>';
     }
     var ratio = region.gddBase50 / region.normal.mean;      // 1.0 is normal
@@ -62,7 +62,13 @@
       '</div>';
   }
 
+  function currentPacket(data, now) {
+    var at = typeof data?.generatedAt === 'string' ? Date.parse(data.generatedAt) : NaN;
+    return Number.isFinite(at) && at <= now + 60000 && now - at <= 18 * 3600000 && Array.isArray(data.regions);
+  }
+
   function render(data) {
+    if (!currentPacket(data, Date.now())) data = null;
     var wave = document.getElementById('wave');
     var calendarOffseason = isOffseasonNow();
     var feedOk = !!(data && Array.isArray(data.regions));
@@ -118,7 +124,7 @@
       .sort(function (a, b) { return b.trailing7dayF - a.trailing7dayF; })[0];
     set('s-front', warmest ? warmest.name.replace(' Upper Peninsula', ' UP') : 'n/a');
 
-    var withNormal = ordered.filter(function (r) { return r.normal && r.gddBase50 !== null; });
+    var withNormal = ordered.filter(function (r) { return r.normal && Number.isFinite(r.gddBase50) && Number.isFinite(r.normal.mean) && r.normal.mean > 0; });
     if (withNormal.length) {
       var tot = withNormal.reduce(function (a, r) { return a + r.gddBase50; }, 0);
       var nor = withNormal.reduce(function (a, r) { return a + r.normal.mean; }, 0);
