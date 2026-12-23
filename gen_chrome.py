@@ -116,6 +116,19 @@ NAV = [
 
 def head(title, desc, canonical, ld_json):
     import json as _j
+    preview = (
+        f'<meta name="robots" content="index,follow,max-image-preview:large">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="{title}">'
+        f'<meta name="twitter:description" content="{desc}">'
+        f'<meta property="og:image" content="https://morel.chrisizworski.com/assets/tool-images/morel-report.jpg">'
+        f'<meta property="og:image:width" content="1200">'
+        f'<meta property="og:image:height" content="630">'
+        f'<meta property="og:image:type" content="image/jpeg">'
+        f'<meta property="og:image:alt" content="Map of Michigan morel country showing Cadillac, Grand Rapids">'
+        f'<meta name="twitter:image" content="https://morel.chrisizworski.com/assets/tool-images/morel-report.jpg">'
+        f'<meta name="twitter:image:alt" content="Map of Michigan morel country showing Cadillac, Grand Rapids">'
+    ) if canonical == SITE + "/" else '<meta name="twitter:card" content="summary">'
     return (
         '<!DOCTYPE html><html lang="en"><head>'
         '<meta charset="utf-8">'
@@ -129,7 +142,7 @@ def head(title, desc, canonical, ld_json):
         f'<meta property="og:url" content="{canonical}">'
         '<meta property="og:type" content="website">'
         '<meta property="og:site_name" content="Michigan Morel Report">'
-        '<meta name="twitter:card" content="summary">'
+        f'{preview}'
         '<meta name="geo.region" content="US-MI">'
         f'{FONTS}<style>{CSS}</style>'
         f'<script type="application/ld+json">{_j.dumps(ld_json, separators=(",", ":"))}</script>'
