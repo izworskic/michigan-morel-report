@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/inject-ga4.mjs && node scripts/inject-network-ads.mjs public",
+  "buildCommand": "node scripts/inject-ga4.mjs && node scripts/inject-network-ads.mjs public && node scripts/credit-tools.mjs",
   "outputDirectory": "public",
   "headers": [
     {
