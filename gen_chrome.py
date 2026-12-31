@@ -129,11 +129,13 @@ def head(title, desc, canonical, ld_json):
         f'<meta name="twitter:image" content="https://morel.chrisizworski.com/assets/tool-images/morel-report.jpg">'
         f'<meta name="twitter:image:alt" content="Map of Michigan morel country showing Cadillac, Grand Rapids">'
     ) if canonical == SITE + "/" else '<meta name="twitter:card" content="summary">'
+    # The home page title names the maker after the written title. Social titles stay as written.
+    page_title = title + " | Chris Izworski" if canonical == SITE + "/" else title
     return (
         '<!DOCTYPE html><html lang="en"><head>'
         '<meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{title}</title>'
+        f'<title>{page_title}</title>'
         f'<meta name="description" content="{desc}">'
         f'<link rel="canonical" href="{canonical}">'
         '<link rel="author" href="https://chrisizworski.com/chris-izworski/">'
