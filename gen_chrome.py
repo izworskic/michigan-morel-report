@@ -183,7 +183,7 @@ SAFETY = (
     ' <a href="/false-morels.html">What false morels look like</a>.</p></div>'
 )
 
-FOOTER = (
+HOME_FOOTER = (
     '<footer class="site-footer">'
     'Temperature observations from the '
     '<a href="https://www.rcc-acis.org/">Applied Climate Information System</a>, which aggregates NOAA and '
@@ -202,6 +202,9 @@ FOOTER = (
     '</footer>'
     '</div></div><script src="/morel.js"></script></body></html>'
 )
+
+# The homepage already links to the field note in its own introduction.
+FOOTER = HOME_FOOTER.replace('</footer>', '<p><a href="/chris-izworski.html">What to record after an empty walk</a></p></footer>')
 
 
 def breadcrumb(items):
