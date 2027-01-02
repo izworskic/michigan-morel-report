@@ -9,6 +9,7 @@ PUBLIC = Path(__file__).resolve().parents[1] / "public"
 
 expected = {
     "index.html",
+    "chris-izworski.html",
     "when-morels-come-up.html",
     "false-morels.html",
     "where-morels-grow.html",

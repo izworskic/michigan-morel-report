@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://morel.chrisizworski.com/</loc><lastmod>2026-07-27</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://morel.chrisizworski.com/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://morel.chrisizworski.com/when-morels-come-up.html</loc><lastmod>2026-07-27</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://morel.chrisizworski.com/false-morels.html</loc><lastmod>2026-07-27</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://morel.chrisizworski.com/where-morels-grow.html</loc><lastmod>2026-07-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -10,4 +10,9 @@
   <url><loc>https://morel.chrisizworski.com/northern-lower.html</loc><lastmod>2026-07-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://morel.chrisizworski.com/eastern-up.html</loc><lastmod>2026-07-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://morel.chrisizworski.com/western-up.html</loc><lastmod>2026-07-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://morel.chrisizworski.com/chris-izworski.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://chrisizworski.com/assets/outdoor-journal/chris-izworski-roots-across-the-trail.webp</image:loc></image:image>
+  </url>
 </urlset>

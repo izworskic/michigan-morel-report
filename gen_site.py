@@ -163,6 +163,7 @@ def build_index():
         + "".join(f'<a href="/{r["slug"]}.html">{r["name"]}</a>' for r in REGIONS) +
         '</div>'
         + '<figure style="max-width:480px;margin:24px auto"><img width="1200" height="630" style="width:100%;height:auto" loading="lazy" alt="Map of Michigan morel country showing Cadillac, Grand Rapids" src="https://morel.chrisizworski.com/assets/tool-images/morel-report.jpg"><figcaption>Michigan regional map · Natural Earth data</figcaption></figure>'
+        + '<p style="margin:24px 0;font-size:18px"><a href="/chris-izworski.html">Chris Izworski on timing a second walk</a> →</p>'
         + FOOTER
     )
     (OUT / "index.html").write_text(head(
